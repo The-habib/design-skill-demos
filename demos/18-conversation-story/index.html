@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Experiment to Automation — Pop-Up Motion Story</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #efe6d2;
+    --card: #fbf5e6;
+    --ink: #241914;
+    --muted: #685748;
+    --crimson: #c45938;
+    --cobalt: #2a4f88;
+    --line: rgba(36, 25, 20, 0.22);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #e4d8bf;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 18px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 3px 4px 0 rgba(89, 51, 34, 0.16);
+  }
+  .title-block small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .title-block h1 {
+    margin: 2px 0 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.08;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .paper-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 13px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 120ms var(--ease), background-color 140ms var(--ease);
+  }
+  .paper-btn:hover { background: #fff9ec; }
+  .paper-btn:active { transform: scale(0.97); }
+  .paper-btn.primary { background: var(--cobalt); color: var(--card); }
+  .paper-btn.primary:hover { background: #224172; }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 7px 0 rgba(89, 51, 34, 0.22);
+    overflow: hidden;
+  }
+  canvas#c {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(239, 230, 210, 0.36);
+    backdrop-filter: blur(2px);
+    transition: opacity 320ms var(--ease);
+  }
+  .cover-card.hidden { opacity: 0; pointer-events: none; }
+  .cover-inner {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    padding: 26px 32px;
+    max-width: 470px;
+    text-align: center;
+    box-shadow: 6px 8px 0 rgba(89, 51, 34, 0.28);
+  }
+  .cover-inner .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+  .cover-inner h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 8px 0 10px;
+    line-height: 1.05;
+  }
+  .cover-inner p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .act-caption {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    padding: 10px 14px 10px 18px;
+    box-shadow: 3px 4px 0 rgba(89, 51, 34, 0.22);
+    max-width: 390px;
+    pointer-events: none;
+  }
+  .act-caption::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--crimson);
+  }
+  .act-caption strong { display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 400; }
+  .act-caption span { font-size: 12.5px; color: var(--muted); }
+
+  .controls {
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 3px 4px 0 rgba(89, 51, 34, 0.14);
+  }
+  .scrub-row { display: flex; align-items: center; gap: 12px; }
+  .scrub-row input[type="range"] { flex: 1; accent-color: var(--crimson); cursor: pointer; }
+  .timecode { font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 92px; text-align: right; color: var(--muted); }
+
+  .acts-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .act-tab {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .act-tab.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="title-block">
+      <small>Papercraft Motion Design Story · 48 Seconds · Felt Piano &amp; Paper Foley</small>
+      <h1>From Experiment to Automation</h1>
+    </div>
+    <div class="top-actions">
+      <button class="paper-btn primary" id="btnPlay" type="button">Play Story</button>
+      <button class="paper-btn" id="btnMute" type="button">Audio: On</button>
+      <a class="paper-btn" href="./story.mp4" download="experiment-to-automation.mp4">Download HD MP4 ↗</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" width="1280" height="720"></canvas>
+    <div class="act-caption" id="actCaption">
+      <strong id="actTitle">I · Early Experiments</strong>
+      <span id="actSub">Test bench, cookies &amp; first sparks</span>
+    </div>
+    <div class="cover-card" id="coverCard">
+      <div class="cover-inner">
+        <div class="kicker">Handcrafted 4-Act Pop-Up Diorama</div>
+        <h2>From Experiment<br>to Automation</h2>
+        <p>Follow the workshop courier across four unfolding cardstock chapters with a 48 kHz felt-piano score, arrival bells, and sparse paper foley.</p>
+        <button class="paper-btn primary" id="btnUnfold" type="button">Unfold Story with Audio ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="controls" aria-label="Story timeline controls">
+    <div class="scrub-row">
+      <input id="scrubber" type="range" min="0" max="48" step="0.05" value="0" aria-label="Timeline position in seconds">
+      <span class="timecode" id="timecode">00.0s / 48.0s</span>
+    </div>
+    <div class="acts-row" id="actTabs"></div>
+  </section>
+</div>
+
+<audio id="audioTrack" src="./mix.m4a" preload="auto"></audio>
+
+<script type="module">
+import { buildStory } from './story.js';
+import { ACT_CHORDS, DURATION } from './score.js';
+
+const H = buildStory({ width: 1280, height: 720, showTitles: false });
+const audio = document.getElementById('audioTrack');
+const scrubber = document.getElementById('scrubber');
+const timecode = document.getElementById('timecode');
+const btnPlay = document.getElementById('btnPlay');
+const btnMute = document.getElementById('btnMute');
+const coverCard = document.getElementById('coverCard');
+const actTitle = document.getElementById('actTitle');
+const actSub = document.getElementById('actSub');
+const actTabsEl = document.getElementById('actTabs');
+
+let playing = false;
+let rafId = null;
+let lastNow = 0;
+
+// Build Act bookmark buttons cleanly
+const actBtns = ACT_CHORDS.map((a) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'act-tab';
+  b.textContent = a.title;
+  b.onclick = () => jumpTo(a.t, true);
+  actTabsEl.appendChild(b);
+  return { b, act: a };
+});
+
+function syncCaption(sec) {
+  const cur = [...ACT_CHORDS].reverse().find((a) => sec >= a.t) || ACT_CHORDS[0];
+  actTitle.textContent = cur.title;
+  actSub.textContent = cur.sub;
+  actBtns.forEach(({ b, act }) => b.classList.toggle('active', act === cur));
+  scrubber.value = sec.toFixed(2);
+  timecode.textContent = `${sec.toFixed(1).padStart(4, '0')}s / ${DURATION.toFixed(1)}s`;
+}
+
+function jumpTo(sec, autoplay = false) {
+  const s = Math.max(0, Math.min(DURATION, sec));
+  coverCard.classList.add('hidden');
+  H.seekTo(s, 1 / 60);
+  syncCaption(s);
+  if (!Number.isNaN(audio.duration) && audio.duration > 0) audio.currentTime = s;
+  if (autoplay) startPlayback();
+}
+
+function startPlayback() {
+  coverCard.classList.add('hidden');
+  if (H.time >= DURATION - 0.1) H.seekTo(0, 1 / 60);
+  playing = true;
+  btnPlay.textContent = 'Pause';
+  audio.currentTime = Math.min(DURATION - 0.05, H.time);
+  audio.play().catch(() => {});
+  lastNow = performance.now();
+  const loop = (now) => {
+    if (!playing) return;
+    const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
+    lastNow = now;
+    // Gently keep simulation stepped tightly to audio clock if playing cleanly
+    const stepTarget = (!audio.paused && audio.currentTime > 0.05) ? audio.currentTime : H.time + dt;
+    while (H.time < Math.min(DURATION, stepTarget) - 0.004) H.update(1 / 120);
+    H.render();
+    syncCaption(H.time);
+    if (H.time >= DURATION) {
+      playing = false;
+      btnPlay.textContent = 'Replay Story';
+      audio.pause();
+      return;
+    }
+    rafId = requestAnimationFrame(loop);
+  };
+  cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(loop);
+}
+
+function pausePlayback() {
+  playing = false;
+  btnPlay.textContent = 'Resume Story';
+  audio.pause();
+  cancelAnimationFrame(rafId);
+}
+
+document.getElementById('btnUnfold').onclick = () => jumpTo(0, true);
+btnPlay.onclick = () => {
+  if (playing) pausePlayback();
+  else if (!coverCard.classList.contains('hidden')) jumpTo(0, true);
+  else startPlayback();
+};
+btnMute.onclick = () => {
+  audio.muted = !audio.muted;
+  btnMute.textContent = audio.muted ? 'Audio: Muted' : 'Audio: On';
+};
+scrubber.addEventListener('input', () => {
+  pausePlayback();
+  jumpTo(Number(scrubber.value), false);
+});
+
+// Show inviting Act I mid-frame behind the welcome card, then reset to t=0 when unfolded
+H.seekTo(4.0, 1 / 60);
+syncCaption(0);
+</script>
+</body>
+</html>

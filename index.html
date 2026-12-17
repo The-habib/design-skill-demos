@@ -258,20 +258,20 @@
   <header class="mast">
     <div>
       <p class="eyebrow">Skill Gallery · Compiled Output & Interactive Runtime Suite</p>
-      <h1>17 Design Skills, <em>Built to Spec</em></h1>
-      <p class="lead">Every card below was generated strictly from its repository&apos;s own <code>SKILL.md</code> methodology, tokens, and tooling: risograph posters, algorithmic p5.js flow fields, a 57-card pop-up paper diorama, isometric SVG diagrams, editorial data graphics, and live WebGL2/UI demos.</p>
+      <h1>18 Design Demos, <em>Built to Spec</em></h1>
+      <p class="lead">Every card below was generated strictly from its repository&apos;s own <code>SKILL.md</code> methodology, tokens, and tooling: risograph posters, algorithmic p5.js flow fields, a 57-card pop-up paper diorama, a 48s narrated motion story, isometric SVG diagrams, editorial data graphics, and live WebGL2/UI demos.</p>
     </div>
     <div class="stats">
-      <div><strong id="countLabel">17</strong><span>Total Demos</span></div>
-      <div><strong>10</strong><span>Interactive Web</span></div>
+      <div><strong id="countLabel">18</strong><span>Total Demos</span></div>
+      <div><strong>11</strong><span>Interactive Web</span></div>
       <div><strong>7</strong><span>Print &amp; Poster</span></div>
     </div>
   </header>
 
   <nav class="filters" aria-label="Filter demos by category">
-    <button class="pill" data-cat="all" aria-pressed="true">All (17)</button>
+    <button class="pill" data-cat="all" aria-pressed="true">All (18)</button>
     <button class="pill" data-cat="poster" aria-pressed="false">Posters &amp; Editorial (7)</button>
-    <button class="pill" data-cat="world" aria-pressed="false">Generative, Paper &amp; WebGL2 (3)</button>
+    <button class="pill" data-cat="world" aria-pressed="false">Generative, Paper &amp; WebGL2 (4)</button>
     <button class="pill" data-cat="diagram" aria-pressed="false">Diagrams &amp; Charts (4)</button>
     <button class="pill" data-cat="ui" aria-pressed="false">UI Craft &amp; Motion (3)</button>
   </nav>
@@ -393,6 +393,12 @@ const DEMOS = [
     img: 'demos/17-emil-design-eng/preview.png', badge: 'Interactive Micro-UI',
     desc: 'Physical 0.97 active press scale, transform-origin bottom-right popover, clip-path segmented tabs, and motion review diff table.',
     links: [{ label: 'Try Live Controls ↗', href: 'demos/17-emil-design-eng/index.html', primary: true }]
+  },
+  {
+    id: '18', cat: 'world', name: 'From Experiment to Automation (Story)', repo: 'xikhar/papercraft · Film',
+    img: 'demos/18-conversation-story/preview.png', badge: '48s Film + Audio',
+    desc: '4-act continuous pop-up motion design story chronicling this whole workflow with felt-piano score, arrival bells, and sparse -18 dB paper foley.',
+    links: [{ label: 'Play Interactive Story ↗', href: 'demos/18-conversation-story/index.html', primary: true }, { label: 'Watch HD MP4 (17MB)', href: 'demos/18-conversation-story/story.mp4' }, { label: 'Audio Score', href: 'demos/18-conversation-story/score.js' }]
   }
 ];
 
