@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design & Visual Skill Showcase — 17 Live Demos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ec;
+    --surface: #fbfaf4;
+    --surface-alt: #efece1;
+    --ink: #121210;
+    --muted: #5f5e57;
+    --line: rgba(18, 18, 16, 0.14);
+    --line-strong: rgba(18, 18, 16, 0.28);
+    --accent: #c43a24;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 24px 80px; }
+
+  header.mast {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lead {
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 15px;
+    margin: 14px 0 0;
+  }
+  .stats {
+    display: flex;
+    gap: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-align: right;
+  }
+  .stats strong { display: block; font-size: 20px; font-family: 'Inter', sans-serif; color: var(--ink); }
+  .stats span { color: var(--muted); }
+
+  nav.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(246, 244, 236, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+  .pill {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 120ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+  .pill:hover { border-color: var(--ink); }
+  .pill:active { transform: scale(0.97); }
+  .pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .card.hidden { display: none; }
+
+  .media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    display: block;
+    transition: transform 280ms var(--ease);
+  }
+  .card:hover .media img { transform: scale(1.018); }
+  .media .tag-corner {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    background: rgba(18, 18, 16, 0.84);
+    color: #fbfaf4;
+    letter-spacing: 0.03em;
+  }
+  .media .variant-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 9px;
+    background: rgba(251, 250, 244, 0.94);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  .webgl-poster {
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 74% 38%, rgba(255, 170, 82, 0.28), transparent 44%),
+      linear-gradient(180deg, #070b12 0%, #1a2638 68%, #120a08 100%);
+    color: #d6e2f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .webgl-poster code {
+    font-family: 'JetBrains Mono', monospace;
+    color: #ffc66e;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .webgl-poster h3 {
+    margin: 6px 0 6px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #fff3d1;
+  }
+  .webgl-poster p { margin: 0; font-size: 13px; color: #9eb2ca; max-width: 34ch; }
+
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+  .repo { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+  .desc { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 110ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  dialog#lightbox {
+    border: 1px solid var(--ink);
+    background: #111110;
+    color: #f6f4ec;
+    padding: 0;
+    max-width: min(94vw, 1200px);
+    max-height: 92vh;
+  }
+  dialog#lightbox::backdrop { background: rgba(12, 12, 10, 0.78); backdrop-filter: blur(4px); }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .lb-bar button {
+    background: transparent;
+    color: #f6f4ec;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .lb-img-wrap { padding: 14px; display: flex; justify-content: center; align-items: center; max-height: calc(92vh - 50px); overflow: auto; }
+  .lb-img-wrap img { max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+
+  @media (max-width: 720px) {
+    header.mast { grid-template-columns: 1fr; }
+    .stats { text-align: left; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <p class="eyebrow">Skill Gallery · Compiled Output & Interactive Runtime Suite</p>
+      <h1>17 Design Skills, <em>Built to Spec</em></h1>
+      <p class="lead">Every card below was generated strictly from its repository&apos;s own <code>SKILL.md</code> methodology, tokens, and tooling: risograph posters, algorithmic p5.js flow fields, a 57-card pop-up paper diorama, isometric SVG diagrams, editorial data graphics, and live WebGL2/UI demos.</p>
+    </div>
+    <div class="stats">
+      <div><strong id="countLabel">17</strong><span>Total Demos</span></div>
+      <div><strong>10</strong><span>Interactive Web</span></div>
+      <div><strong>7</strong><span>Print &amp; Poster</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filter demos by category">
+    <button class="pill" data-cat="all" aria-pressed="true">All (17)</button>
+    <button class="pill" data-cat="poster" aria-pressed="false">Posters &amp; Editorial (7)</button>
+    <button class="pill" data-cat="world" aria-pressed="false">Generative, Paper &amp; WebGL2 (3)</button>
+    <button class="pill" data-cat="diagram" aria-pressed="false">Diagrams &amp; Charts (4)</button>
+    <button class="pill" data-cat="ui" aria-pressed="false">UI Craft &amp; Motion (3)</button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<dialog id="lightbox">
+  <div class="lb-bar">
+    <span id="lbTitle">Preview</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a id="lbRaw" href="#" target="_blank" rel="noopener" style="color:#ffd9a6;text-decoration:none">Open full file ↗</a>
+      <button type="button" id="lbClose">Close [Esc]</button>
+    </div>
+  </div>
+  <div class="lb-img-wrap"><img id="lbImg" alt=""></div>
+</dialog>
+
+<script>
+const DEMOS = [
+  {
+    id: '01', cat: 'poster', name: 'Mono-Color Risograph Poster', repo: 'yanliudesign/mono-color-skill',
+    img: 'demos/01-mono-color/poster.jpg', badge: '864×1152 · Riso',
+    desc: 'Cobalt (#2148B8) & Terracotta (#C65F38) two-spot risograph print on warm cream paper featuring a halftone reel-to-reel tape deck.',
+    links: [{ label: 'Full Poster', href: 'demos/01-mono-color/poster.jpg', primary: true }, { label: 'Prompt Spec', href: 'demos/01-mono-color/prompt.md' }]
+  },
+  {
+    id: '02', cat: 'poster', name: 'Graphic Brutalism Card', repo: 'howardz27/poster-generator-skill',
+    img: 'demos/02-poster-generator/poster.png', badge: '384×512 · Gemini Web',
+    desc: 'Layered halftone modular synth collage tearing across "BUILD / IN PUBLIC" with #D4FF00 hazard tape & brutalist annotations.',
+    links: [{ label: 'Poster Preview', href: 'demos/02-poster-generator/poster.png', primary: true }, { label: 'Brief', href: 'demos/02-poster-generator/source-brief.md' }]
+  },
+  {
+    id: '03', cat: 'poster', name: 'Barometric Silence (Canvas Art)', repo: 'anthropics/skills/canvas-design',
+    img: 'demos/03-canvas-design/poster.png', badge: '1200×1600 + PDF',
+    desc: 'Programmatic Python geometric print refined in two passes with azimuth dials (000°–270°) and harmonic interval ticks.',
+    links: [{ label: '1200×1600 PNG', href: 'demos/03-canvas-design/poster.png', primary: true }, { label: 'Vector PDF (13.3MB)', href: 'demos/03-canvas-design/poster.pdf' }, { label: 'Philosophy', href: 'demos/03-canvas-design/philosophy.md' }]
+  },
+  {
+    id: '04', cat: 'poster', name: 'Pixel-Dissolve Landscape', repo: 'GZ-L/photo-to-poster-skills',
+    img: 'demos/04-photo-to-poster/poster.png', badge: '384×512 · Gemini -f',
+    desc: 'Architectural limestone photograph decomposed into discrete tonal square blocks on #F7F5EE archival sheet ("TRAVERTINE STUDY").',
+    links: [{ label: 'Poster Preview', href: 'demos/04-photo-to-poster/poster.png', primary: true }, { label: 'Prompt Spec', href: 'demos/04-photo-to-poster/prompt.md' }]
+  },
+  {
+    id: '05', cat: 'poster', name: 'Posterloom Monolith Editorial', repo: 'liuweispace/posterloom-sklls',
+    img: 'demos/05-posterloom/poster.png', badge: '384×512 · Routed Scene',
+    desc: 'JSON scene graph validated and routed by posterloom.py into a luxury architectural still-life poster ("STONE & LIGHT 04").',
+    links: [{ label: 'Poster Preview', href: 'demos/05-posterloom/poster.png', primary: true }, { label: 'Scene JSON', href: 'demos/05-posterloom/scene-monolith.json' }, { label: 'Compiled Prompt', href: 'demos/05-posterloom/routed-prompt.txt' }]
+  },
+  {
+    id: '06', cat: 'poster', name: 'Baoyu Silkscreen Article Cover', repo: 'JimLiu/baoyu-skills/cover',
+    img: 'demos/06-baoyu-cover/cover.jpg', badge: '1344×756 · 16:9',
+    desc: '3-axis matrix composition (conceptual × retro × screen-print) illustrating "LOCAL-FIRST SYSTEMS" with Mondo halftone depth.',
+    links: [{ label: 'Full Cover', href: 'demos/06-baoyu-cover/cover.jpg', primary: true }]
+  },
+  {
+    id: '07', cat: 'poster', name: 'Pop-Lab Request Infographic', repo: 'JimLiu/baoyu-skills/infographic',
+    img: 'demos/07-baoyu-infographic/infographic.png', badge: '384×512 · Pop-Lab',
+    desc: 'Structural breakdown diagram on laboratory grid tracing Edge AI lifecycle stages R-01 through R-04 in sage, coral, and yellow.',
+    links: [{ label: 'Infographic Preview', href: 'demos/07-baoyu-infographic/infographic.png', primary: true }]
+  },
+  {
+    id: '08', cat: 'world', name: 'Magnetic Resonance Harmonics', repo: 'anthropics/skills/algorithmic-art',
+    img: 'demos/08-algorithmic-art/preview.png', badge: 'Live p5.js Viewer',
+    desc: 'Deterministic seeded dual-pole curl field built inside the Anthropic sidebar parameter workbench with live seed navigation.',
+    links: [{ label: 'Launch Live p5.js ↗', href: 'demos/08-algorithmic-art/index.html', primary: true }, { label: 'sketch.js', href: 'demos/08-algorithmic-art/sketch.js' }, { label: 'Philosophy', href: 'demos/08-algorithmic-art/philosophy.md' }]
+  },
+  {
+    id: '09', cat: 'world', name: 'Mesa Observatory Pop-Up World', repo: 'xikhar/papercraft',
+    img: 'demos/09-papercraft/preview.png', badge: 'Live Canvas 2D',
+    desc: '57-card folding paper diorama with tilt-shift depth-of-field, arroyo boardwalk, twin observatory domes, and WASD surveyor puppet.',
+    links: [{ label: 'Launch Pop-Up World ↗', href: 'demos/09-papercraft/index.html', primary: true }, { label: 'scene.js', href: 'demos/09-papercraft/scene.js' }]
+  },
+  {
+    id: '10', cat: 'world', name: 'Tidal Lantern Pier', repo: 'xikhar/pixelcore',
+    webgl: true, badge: 'Live WebGL2 App',
+    desc: 'Twilight masonry wharf rendered on the pixelcore WebGL2 lighting stack (dynamic lamp pools, rippled puddle reflections, wind-driven rain).',
+    links: [{ label: 'Launch WebGL2 Scene ↗', href: 'demos/10-pixelcore/index.html', primary: true }, { label: 'DECISIONS.md', href: 'demos/10-pixelcore/DECISIONS.md' }, { label: 'main.js', href: 'demos/10-pixelcore/main.js' }]
+  },
+  {
+    id: '11', cat: 'diagram', name: 'Taste Resolver Architecture', repo: 'yanliudesign/linear-style',
+    img: 'demos/11-linear-style/preview.png', badge: 'Linear Dark Schematic',
+    desc: 'Deep obsidian (#06070a) schematic featuring a cyan backdrop orb, glowing Taste Resolver hub, lilac spokes, and orange retry path.',
+    links: [{ label: 'Open Full Schematic ↗', href: 'demos/11-linear-style/index.html', primary: true }]
+  },
+  {
+    id: '12', cat: 'diagram', name: 'Design Skill Pipeline Graph', repo: 'yizhiyanhua/fireworks-tech-graph',
+    img: 'demos/12-fireworks-tech-graph/preview.png', badge: 'Style 5 Glass + SVG',
+    desc: 'Collision-checked architecture graph compiled with fireworks.py and exported as an interactive pan/zoom viewer + raw vector SVG.',
+    links: [{ label: 'Open Pan/Zoom Viewer ↗', href: 'demos/12-fireworks-tech-graph/interactive.html', primary: true }, { label: 'Raw SVG', href: 'demos/12-fireworks-tech-graph/diagram.svg' }, { label: 'Graph JSON', href: 'demos/12-fireworks-tech-graph/graph.json' }]
+  },
+  {
+    id: '13', cat: 'diagram', name: 'Pin-Tumbler Cache Lock', repo: 'wheresryan22/anatomy',
+    img: 'demos/13-anatomy/preview.png', altImg: 'demos/13-anatomy/preview-light.png', badge: 'Dark + Light Isometric',
+    desc: 'Interactive cutaway stator built on iso-kit.mjs with 5 springs, bitting slider, rotary cam plug, brass nameplate, and live telemetry.',
+    links: [{ label: 'Open Dark Interactive ↗', href: 'demos/13-anatomy/lock.html', primary: true }, { label: 'Open Light Version ↗', href: 'demos/13-anatomy/lock-light.html' }, { label: 'build.mjs', href: 'demos/13-anatomy/build.mjs' }]
+  },
+  {
+    id: '14', cat: 'diagram', name: 'Open-Design NYT Star Chart', repo: 'nexu-io/frame-data-chart-nyt',
+    img: 'demos/14-nyt-chart/preview.png', badge: 'Editorial SVG Chart',
+    desc: 'Newsprint (#f7f5ee) chart built with minimalist inline SVG typography and NYT editorial red callout highlighting mono-color-skill.',
+    links: [{ label: 'Open Live Chart ↗', href: 'demos/14-nyt-chart/index.html', primary: true }]
+  },
+  {
+    id: '15', cat: 'ui', name: 'ZERO SOFTNESS SYSTEM®', repo: 'nexu-io/industrial-brutalist-ui',
+    img: 'demos/15-industrial-brutalist/preview.png', badge: 'Swiss Brutalist Grid',
+    desc: 'Zero border-radius Swiss industrial layout anchored by 1px carbon hairlines, #F4F4F0 newsprint ground, and #E61919 signal accents.',
+    links: [{ label: 'Open Live Interface ↗', href: 'demos/15-industrial-brutalist/index.html', primary: true }]
+  },
+  {
+    id: '16', cat: 'ui', name: 'Anti-Slop Audit & Transform', repo: 'pbakaus/impeccable + unslop-ui',
+    img: 'demos/16-impeccable-unslop/preview.png', badge: 'Before / After UI',
+    desc: 'Side-by-side remediation turning generic purple-gradient AI card slop into restrained editorial UI paired with U1–U24 checks.',
+    links: [{ label: 'Open Before/After UI ↗', href: 'demos/16-impeccable-unslop/index.html', primary: true }]
+  },
+  {
+    id: '17', cat: 'ui', name: 'Origin-Anchored Motion Lab', repo: 'emilkowalski/skills',
+    img: 'demos/17-emil-design-eng/preview.png', badge: 'Interactive Micro-UI',
+    desc: 'Physical 0.97 active press scale, transform-origin bottom-right popover, clip-path segmented tabs, and motion review diff table.',
+    links: [{ label: 'Try Live Controls ↗', href: 'demos/17-emil-design-eng/index.html', primary: true }]
+  }
+];
+
+const grid = document.getElementById('grid');
+const dlg = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbTitle = document.getElementById('lbTitle');
+const lbRaw = document.getElementById('lbRaw');
+
+function openLightbox(src, title, rawHref) {
+  lbImg.src = src;
+  lbImg.alt = title;
+  lbTitle.textContent = title;
+  lbRaw.href = rawHref || src;
+  dlg.showModal();
+}
+document.getElementById('lbClose').onclick = () => dlg.close();
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+for (const d of DEMOS) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.cat = d.cat;
+
+  const media = document.createElement('div');
+  media.className = 'media';
+
+  if (d.webgl) {
+    media.innerHTML = `
+      <div class="webgl-poster" onclick="window.open('${d.links[0].href}','_blank')">
+        <code>WEBGL2 · PALETTE 'LANTERN-PIER'</code>
+        <div>
+          <h3>${d.name}</h3>
+          <p>Requires live browser WebGL2 context (excluded from headless Chromium capture due to Android GPU sandbox limit).</p>
+        </div>
+        <code>Click to launch live WebGL2 engine ↗</code>
+      </div>
+      <span class="tag-corner">${d.badge}</span>`;
+  } else {
+    const img = document.createElement('img');
+    img.src = d.img;
+    img.alt = d.name;
+    img.loading = 'lazy';
+    media.appendChild(img);
+    const corner = document.createElement('span');
+    corner.className = 'tag-corner';
+    corner.textContent = d.badge;
+    media.appendChild(corner);
+
+    let showingAlt = false;
+    if (d.altImg) {
+      const sw = document.createElement('button');
+      sw.className = 'variant-btn';
+      sw.type = 'button';
+      sw.textContent = 'Show Light';
+      sw.onclick = (e) => {
+        e.stopPropagation();
+        showingAlt = !showingAlt;
+        img.src = showingAlt ? d.altImg : d.img;
+        sw.textContent = showingAlt ? 'Show Dark' : 'Show Light';
+      };
+      media.appendChild(sw);
+    }
+    media.onclick = () => openLightbox(img.src, `${d.id} · ${d.name}`, d.links[0].href);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'body';
+  body.innerHTML = `
+    <div class="head-row"><span class="num">DEMO ${d.id}</span><span class="repo">${d.repo}</span></div>
+    <h2>${d.name}</h2>
+    <p class="desc">${d.desc}</p>`;
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  for (const lk of d.links) {
+    const a = document.createElement('a');
+    a.className = 'btn' + (lk.primary ? ' primary' : '');
+    a.href = lk.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = lk.label;
+    actions.appendChild(a);
+  }
+  body.appendChild(actions);
+  card.append(media, body);
+  grid.appendChild(card);
+}
+
+document.querySelectorAll('.pill').forEach((btn) => {
+  btn.onclick = () => {
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let vis = 0;
+    document.querySelectorAll('.card').forEach((c) => {
+      const show = cat === 'all' || c.dataset.cat === cat;
+      c.classList.toggle('hidden', !show);
+      if (show) vis++;
+    });
+    document.getElementById('countLabel').textContent = String(vis);
+  };
+});
+</script>
+</body>
+</html>

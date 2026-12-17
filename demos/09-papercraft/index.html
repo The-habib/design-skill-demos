@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa Observatory — Papercraft Pop-Up World</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfcab0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .hint {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    font: italic 14px/1.3 Georgia, serif; color: #fff6e4; opacity: 0.9;
+    letter-spacing: 0.03em; pointer-events: none; text-shadow: 0 1px 4px #4f2314;
+  }
+</style>
+<script type="importmap">{ "imports": { "papercraft/": "./" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hint" id="hint">arrows / WASD to walk · click to fold diorama flat</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

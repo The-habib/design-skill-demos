@@ -1,0 +1,13 @@
+# Barometric Silence — Visual Philosophy (`canvas-design`)
+
+A quiet chamber leaves evidence in brass, pressure, and faint harmonic intervals. **Barometric Silence** treats stillness not as an empty void, but as an active physical phenomenon worthy of an archival observatory plate—as if an instrument-maker spent months calibrating concentric acoustic rings, vernier degree ticks, and delicate brass-ink intersections on heavy bone cotton paper. Every hairline arc obeys strict concentric geometry; nothing floats arbitrarily, and every intersection measures an invisible decay of sound into ambient pressure.
+
+Form communicates through discipline and patient repetition rather than pictorial illustration. Three primary zones govern the spatial equilibrium: a vast, luminous bone-white upper plane of near-complete quiet; a towering architectural constellation of ultra-fine orbital arcs, radial degree subdivisions, and intersecting tangent chords occupying the lower two-thirds; and one solid warm-vermilion counterweight disc anchoring the harmonic center of gravity like a weighted pendulum bob locked at equilibrium.
+
+Material texture and chroma remain ruthlessly restricted so precision reads as human devotion. Only three museum-press tones govern the plate: unbleached heavyweight warm-stone substrate (`#F3EFE6`), dense archival soot ink (`#171715`) diluted across hairlines and tonal solids, and a single calibrated oxide vermilion (`#C84628`) reserved strictly for the pivotal resonance mass and two microscopic datum ticks. Zero decorative gradients, zero glow filters, and zero ambient noise clutter the field; depth emerges strictly from line-weight variation and density clustering.
+
+Scale contrast elevates whisper-quiet clinical typography into structural accompaniment rather than explanation. Sparse, micro-spaced labels function as plate markings from an imaginary acoustic observatory—short specimen coordinates and a single two-word masthead whisper along the margin without intruding upon the vast negative space or colliding with any geometric path. The viewer is meant to stand back at museum distance to feel the bold geometric poise, then lean within six inches to trace the meticulous registration ticks, Vernier divisions, and master-level spacing.
+
+---
+
+**Subtle Embedded Concept:** Recording the decaying acoustic resonance of an empty concert auditorium at 03:40 AM—represented purely through decaying wave-interference chords (`440 Hz -> 0 Hz`), concentric iso-pressure intervals, and one arrested vermilion resonance core, legible as pure high-modernist museum geometry even without reading a single technical note.

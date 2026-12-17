@@ -1,0 +1,59 @@
+SOURCE BINDING
+Use exactly one source photograph as the factual and visual anchor.
+Preserve the defining identity of the subject, especially the listed identity anchors.
+Do not replace the subject with a different person, object, building, costume, location, brand, date, or historical claim.
+OUTPUT
+Create one finished poster, default 3:4 unless the user specifies another ratio.
+Never create a collage, contact sheet, moodboard, scrapbook, album, multi-panel layout, or composite from unrelated source images.
+You may crop, simplify, shift, enlarge, reduce, or extend quiet background when it improves poster composition and does not alter source identity.
+
+TYPOGRAPHY
+Typography is restrained. Text normally occupies 5–10% or less of the visual area.
+Use a short title only when it improves the poster. Subtitle is optional and limited to one short line.
+Never cover a face, key hand gesture, important sign, architectural crown, or defining object contour.
+
+QUALITY
+Keep intentional hierarchy, believable material behavior, source-derived color logic, and style-specific edge/texture behavior.
+Avoid generic AI fantasy, excessive glow, random particles, fake fog, malformed architecture, duplicated subjects, illegible typography, oversaturated HDR, and one-click-filter appearance.
+
+
+SCENE MAP
+Subject: Stepped travertine limestone plinth with vertical brushed copper inlay beside translucent frosted onyx block under diagonal morning window light
+Subject type: architectural-still-life
+Identity anchors: two-stepped travertine stone base, continuous bent brushed-copper ribbon inlay, frosted translucent white onyx slab, diagonal soft architectural window shadow
+Environment: clean warm limewashed plaster wall and travertine pedestal surface
+Lighting: natural-window, diagonal-daylight, soft-architectural-shadow
+Mood: quiet, minimal, architectural, tactile
+Geometry: stepped-block, vertical-monolith, clean-negative-space
+Palette: warm-limestone, copper-ochre, alabaster-white
+Materials: travertine, copper, frosted-onyx, plaster
+Text-safe zones: upper plaster wall negative space
+Realism value: very-high
+Transformation tolerance: medium
+Requested title: STONE & LIGHT
+Requested subtitle: MATERIAL STUDY 04
+Output ratio: 3:4
+
+
+PRIMARY STYLE — Luxury Still-Life Editorial
+Transform the single source photograph using the **Luxury Still-Life Editorial** visual system. Treat the photograph as the factual anchor and preserve all identity anchors before stylization.
+
+Mechanism: Preserve exact object count, proportions, arrangement, labels, vessel silhouettes, and handcrafted imperfections. Luxury comes from tactile fidelity, not decoration.
+
+Composition: Establish one hero object, a supporting plane, and deliberate negative space while preserving believable gravity and tabletop relationships.
+
+Lighting: Use soft directional illumination, controlled specular highlights, deep elegant shadows, and gentle falloff.
+
+Color: Use source colors and restrained earth/neutral families when present. Never add metallic gold just to signal luxury.
+
+Material and texture: Ceramic glaze, tea leaves, paper, wood, metal, glass, textile, food, and patina must remain materially distinct.
+
+Typography: Very small serif or clean sans with generous spacing, like a luxury magazine feature.
+
+The result must be materially different from a one-click filter. Every stylized decision should be traceable either to the source image or to the defined Luxury Still-Life Editorial mechanism. Preserve subject count, perspective, culturally meaningful details, and source-specific geometry. Do not invent facts, people, landmarks, brands, dates, signatures, or unreadable text. Stop the transformation before source identity is damaged.
+
+NEGATIVE CONSTRAINTS
+- No floating objects, redesigned containers, duplicated cups, fake labels, glossy 3D surfaces, gold dust, sparkle particles, extreme bokeh, oversized product copy, or luxury-brand imitation.
+
+FINAL CHECK
+Before generation, verify one source image -> one independent poster, identity anchors are protected, typography is restrained, and no unsupported factual content is invented.

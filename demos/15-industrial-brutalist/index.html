@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDUSTRIAL BRUTALISM // SPEC UNIT 09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F4F0;
+    --ink: #050505;
+    --hazard: #E61919;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--paper); color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    overflow-x: hidden;
+  }
+  /* Global subtle physical newsprint grain */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 99; opacity: 0.04;
+    background-image: repeating-radial-gradient(circle at 0 0, transparent 0, #050505 1px, transparent 2px);
+  }
+  .blueprint {
+    display: grid;
+    grid-template-columns: 260px 1fr 1fr 220px;
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+    gap: 1px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .cell {
+    background: var(--paper);
+    padding: 18px 22px;
+    position: relative;
+  }
+  .cell.dark-accent { background: var(--ink); color: var(--paper); }
+  .cell.hazard-stripe {
+    background: repeating-linear-gradient(
+      -45deg, var(--hazard), var(--hazard) 10px, var(--paper) 10px, var(--paper) 20px
+    );
+    padding: 0; height: 22px; grid-column: 1 / -1;
+  }
+  .micro {
+    font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.45;
+  }
+  .crosshair { position: absolute; right: 10px; top: 8px; font-weight: 700; font-size: 14px; }
+  .topbar { grid-column: 1 / -1; display: grid; grid-template-columns: 260px 1fr 220px; gap: 1px; background: var(--ink); padding: 0; }
+  .hero-span {
+    grid-column: 1 / 4;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px 30px;
+  }
+  .macro {
+    font-family: 'Archivo Black', 'Helvetica Neue', sans-serif;
+    font-size: clamp(3.6rem, 8.2vw, 9.6rem);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+  .strike {
+    display: inline-block; position: relative;
+  }
+  .strike::after {
+    content: ""; position: absolute; left: -6px; right: -6px; top: 52%;
+    height: 12px; background: var(--hazard);
+  }
+  .right-rail { display: flex; flex-direction: column; justify-content: space-between; }
+  .barcode {
+    display: flex; gap: 2px; height: 54px; align-items: stretch; margin: 14px 0;
+  }
+  .barcode span { background: var(--ink); display: block; }
+  .dl-grid {
+    display: grid; grid-template-columns: auto 1fr; gap: 8px 16px;
+    border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 12px;
+  }
+  dt { font-size: 11px; opacity: 0.65; text-transform: uppercase; }
+  dd { font-size: 13px; font-weight: 700; text-align: right; }
+  dd data.alert { color: var(--hazard); }
+  .serif-disrupt {
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: 30px; line-height: 1.15; letter-spacing: -0.01em;
+    margin-top: 20px; padding: 14px; border: 1px solid var(--ink);
+    background-image: radial-gradient(rgba(5,5,5,0.12) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+  .bottom-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--ink); }
+  @media (max-width: 900px) {
+    .blueprint { grid-template-columns: 1fr; }
+    .topbar, .bottom-row { grid-template-columns: 1fr; }
+    .hero-span { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<main class="blueprint">
+  <div class="topbar">
+    <div class="cell micro">[ UNIT / SWISS-BRUTAL-09 ]<br>REV 2.6 · SUBSTRATE #F4F4F0<span class="crosshair">+</span></div>
+    <div class="cell micro">&lt; RIGID 1PX ARCHITECTURAL GRID // 0PX RADIUS MANDATE &gt; · TACTICAL PRINT TELEMETRY</div>
+    <div class="cell dark-accent micro">STATUS: LOCKED ®<br><samp>SYS::NOMINAL</samp></div>
+  </div>
+
+  <div class="cell hazard-stripe" aria-hidden="true"></div>
+
+  <section class="cell hero-span">
+    <div class="micro">[ MACRO DISPATCH // SWISS INDUSTRIAL PRINT ARCHETYPE ]</div>
+    <h1 class="macro">
+      ZERO<br>
+      <span class="strike">SOFTNESS</span><br>
+      SYSTEM®
+    </h1>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-top:24px; border-top:2px solid #050505; padding-top:16px;">
+      <p class="micro" style="max-width:540px;">
+        /// REJECT ROUNDED CORNERS, GRADIENTS &amp; FLOATING SHADOWS. ANCHOR EVERY DATUM TO VISIBLE STRUCTURAL DIVIDERS. ONE HAZARD INK PLATE ONLY.
+      </p>
+      <div class="macro" style="font-size:clamp(2.4rem,4.5vw,4.8rem); color:var(--hazard);">004</div>
+    </div>
+  </section>
+
+  <aside class="cell right-rail">
+    <div>
+      <div class="micro" style="font-weight:700;">[ TELEMETRY // SPEC ]<span class="crosshair">+</span></div>
+      <dl class="dl-grid">
+        <dt>RADIUS</dt><dd><data value="0">0PX RIGID</data></dd>
+        <dt>GRID GAP</dt><dd><data value="1">1PX RAZOR</data></dd>
+        <dt>PAPER</dt><dd><data>#F4F4F0</data></dd>
+        <dt>CARBON</dt><dd><data>#050505</data></dd>
+        <dt>ACCENT</dt><dd><data class="alert">#E61919</data></dd>
+        <dt>SHADOWS</dt><dd><data>PROHIBITED</data></dd>
+      </dl>
+
+      <div class="serif-disrupt">
+        “Form follows blueprint.”
+      </div>
+    </div>
+
+    <div>
+      <div class="barcode" aria-hidden="true">
+        <span style="width:4px"></span><span style="width:1px"></span><span style="width:6px"></span>
+        <span style="width:2px"></span><span style="width:3px"></span><span style="width:8px"></span>
+        <span style="width:1px"></span><span style="width:5px"></span><span style="width:2px"></span>
+        <span style="width:7px"></span><span style="width:2px"></span><span style="width:4px"></span>
+        <span style="width:1px"></span><span style="width:6px"></span><span style="width:3px"></span>
+        <span style="width:5px"></span><span style="width:1px"></span><span style="width:8px"></span>
+      </div>
+      <div class="micro">SERIAL // A-0948-CH ©</div>
+    </div>
+  </aside>
+
+  <footer class="bottom-row">
+    <div class="cell micro">&gt;&gt;&gt; TYPESCALE FLOOR: CLAMP(3.6REM, 8.2VW, 9.6REM) · TRACKING -0.055EM</div>
+    <div class="cell micro">TEXTURE: HALFTONE SERIF DISRUPTION + MONOSPACE MATRIX</div>
+    <div class="cell micro" style="text-align:right; color:var(--hazard); font-weight:700;">/// INDUSTRIAL-BRUTALIST-UI</div>
+  </footer>
+</main>
+</body>
+</html>

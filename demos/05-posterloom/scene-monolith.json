@@ -1,0 +1,52 @@
+{
+  "subject": {
+    "type": "architectural-still-life",
+    "summary": "Stepped travertine limestone plinth with vertical brushed copper inlay beside translucent frosted onyx block under diagonal morning window light",
+    "identity_anchors": [
+      "two-stepped travertine stone base",
+      "continuous bent brushed-copper ribbon inlay",
+      "frosted translucent white onyx slab",
+      "diagonal soft architectural window shadow"
+    ]
+  },
+  "environment": "clean warm limewashed plaster wall and travertine pedestal surface",
+  "lighting": [
+    "natural-window",
+    "diagonal-daylight",
+    "soft-architectural-shadow"
+  ],
+  "mood": [
+    "quiet",
+    "minimal",
+    "architectural",
+    "tactile"
+  ],
+  "geometry": [
+    "stepped-block",
+    "vertical-monolith",
+    "clean-negative-space"
+  ],
+  "palette": [
+    "warm-limestone",
+    "copper-ochre",
+    "alabaster-white"
+  ],
+  "materials": [
+    "travertine",
+    "copper",
+    "frosted-onyx",
+    "plaster"
+  ],
+  "text_safe_zones": [
+    "upper plaster wall negative space"
+  ],
+  "realism_value": "very-high",
+  "transformation_tolerance": "medium",
+  "user_preferences": {
+    "output_ratio": "3:4",
+    "typography": "minimal",
+    "title": "STONE & LIGHT",
+    "subtitle": "MATERIAL STUDY 04",
+    "hybrid_allowed": true
+  }
+}

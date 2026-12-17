@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear-Style Illustration — Agent Design Kernel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stage-bg: #06070a;
+    --slide-bg: #06070a;
+    --ink: #eaeaf2;
+    --ink-dim: #7a7d90;
+    --ink-mute: #464858;
+    --purple: #7b7fff;
+    --cyan: #6ce0d6;
+    --lilac: #b58bff;
+    --warn: #f0b464;
+    --font-display: 'Inter Tight', 'Carlito', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--stage-bg); color: var(--ink);
+    font-family: var(--font-display);
+    overflow: hidden;
+  }
+  .slide {
+    position: relative; width: 100vw; height: 100vh;
+    background: var(--slide-bg);
+    padding: 58px 84px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .orb {
+    position: absolute; width: 640px; height: 640px; border-radius: 50%;
+    right: -180px; top: -180px; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(108,224,214,0.34), transparent 62%);
+    filter: blur(65px);
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,0.68) 100%);
+  }
+  header { position: relative; z-index: 2; }
+  .section-num {
+    font-family: var(--font-mono); font-size: 13px; color: var(--cyan);
+    letter-spacing: 0.28em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 18px; margin-bottom: 18px;
+  }
+  .section-num .bar { width: 56px; height: 1px; background: var(--cyan); opacity: 0.65; }
+  .h-slide {
+    font-size: clamp(36px, 4.4vw, 64px); font-weight: 600;
+    line-height: 1.05; letter-spacing: -0.03em; color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .h-slide em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--cyan) 0%, var(--purple) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    font-size: 19px; color: var(--ink-dim); line-height: 1.45; max-width: 780px; font-weight: 400;
+  }
+  .diagram-wrap { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; }
+  svg { width: 100%; max-width: 1480px; height: auto; overflow: visible; }
+  footer {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.22em;
+    color: var(--ink-mute); text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="orb"></div>
+  <div class="vignette"></div>
+
+  <header>
+    <div class="section-num"><span class="bar"></span>SYSTEM ARCHITECTURE · KERNEL COORDINATOR</div>
+    <h1 class="h-slide">Skill dispatch becomes the <em>visual kernel</em>.</h1>
+    <p class="sub">Briefs pass through a single constraint resolver before routing into tactile print, WebGL craft, or editorial code renderers.</p>
+  </header>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 1320 470" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#6ce0d6"/>
+        </marker>
+        <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#7b7fff"/>
+        </marker>
+        <marker id="arr-lilac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b58bff"/>
+        </marker>
+        <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#f0b464"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Neutral Input Pill -->
+      <text x="115" y="138" text-anchor="middle" fill="#7a7d90" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="3">STATE · 01</text>
+      <rect x="20" y="156" width="190" height="62" rx="31" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+      <text x="115" y="193" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="20" font-weight="600">Design Brief</text>
+
+      <line x1="214" y1="187" x2="328" y2="187" stroke="#6ce0d6" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+      <text x="271" y="172" text-anchor="middle" fill="#6ce0d6" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.5">LOCKED</text>
+
+      <!-- Step 2: Glowing Kernel Hub (only glowing element) -->
+      <rect x="336" y="134" width="268" height="106" rx="22" fill="rgba(108,224,214,0.14)" stroke="#6ce0d6" stroke-width="2" filter="drop-shadow(0 0 28px rgba(108,224,214,0.32))"/>
+      <text x="470" y="166" text-anchor="middle" fill="#6ce0d6" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="3">LAYER 2 · KERNEL</text>
+      <text x="470" y="201" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="26" font-weight="700">Taste Resolver</text>
+      <text x="470" y="224" text-anchor="middle" fill="rgba(234,234,242,0.68)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">PALETTE · SCALE · GUARDRAILS</text>
+
+      <!-- Fan-out to Specialist Skill Spokes -->
+      <path d="M 604 166 Q 685 166 742 74" fill="none" stroke="#7b7fff" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+      <path d="M 604 187 Q 685 187 742 187" fill="none" stroke="#7b7fff" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+      <path d="M 604 208 Q 685 208 742 300" fill="none" stroke="#b58bff" stroke-width="1.6" marker-end="url(#arr-lilac)"/>
+
+      <!-- Spoke 1 -->
+      <rect x="750" y="42" width="240" height="62" rx="16" fill="rgba(123,127,255,0.09)" stroke="rgba(123,127,255,0.55)" stroke-width="1.4"/>
+      <text x="870" y="67" text-anchor="middle" fill="#7b7fff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.4">PRINT SYSTEM</text>
+      <text x="870" y="90" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="19" font-weight="600">Mono-Color</text>
+
+      <!-- Spoke 2 -->
+      <rect x="750" y="156" width="240" height="62" rx="16" fill="rgba(123,127,255,0.09)" stroke="rgba(123,127,255,0.55)" stroke-width="1.4"/>
+      <text x="870" y="181" text-anchor="middle" fill="#7b7fff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.4">SPATIAL WEBGL</text>
+      <text x="870" y="204" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="19" font-weight="600">Papercraft 3D</text>
+
+      <!-- Spoke 3 -->
+      <rect x="750" y="270" width="240" height="62" rx="16" fill="rgba(181,139,255,0.09)" stroke="rgba(181,139,255,0.55)" stroke-width="1.4"/>
+      <text x="870" y="295" text-anchor="middle" fill="#b58bff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.4">CRAFT PASS</text>
+      <text x="870" y="318" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="19" font-weight="600">Impeccable UI</text>
+
+      <!-- Convergence to QA Gate -->
+      <path d="M 990 74 Q 1045 74 1085 168" fill="none" stroke="rgba(108,224,214,0.55)" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+      <line x1="990" y1="187" x2="1080" y2="187" stroke="rgba(108,224,214,0.65)" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+      <path d="M 990 300 Q 1045 300 1085 206" fill="none" stroke="rgba(181,139,255,0.55)" stroke-width="1.4" marker-end="url(#arr-lilac)"/>
+
+      <!-- Final QA Gate / Shipped Output -->
+      <rect x="1088" y="138" width="212" height="98" rx="49" fill="rgba(108,224,214,0.08)" stroke="rgba(108,224,214,0.65)" stroke-width="1.6"/>
+      <text x="1194" y="176" text-anchor="middle" fill="#6ce0d6" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2.8">VERIFIED · PASS</text>
+      <text x="1194" y="207" text-anchor="middle" fill="#eaeaf2" font-family="Inter Tight, sans-serif" font-size="22" font-weight="700">Artifact Ship</text>
+
+      <!-- Dashed Warn Loop-back Retry -->
+      <path d="M 1194 238 L 1194 392 L 470 392 L 470 248" fill="none" stroke="#f0b464" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arr-warn)"/>
+      <rect x="742" y="374" width="256" height="34" rx="17" fill="#06070a" stroke="rgba(240,180,100,0.55)" stroke-width="1.2"/>
+      <text x="870" y="395" text-anchor="middle" fill="#f0b464" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.4">REJECT SLOP · LOOP TO KERNEL</text>
+    </svg>
+  </div>
+
+  <footer>
+    <span>LINEAR-STYLE ILLUSTRATION · YANLIUDESIGN</span>
+    <span>STAGE #06070A · CYAN / PURPLE / LILAC · INLINE SVG</span>
+  </footer>
+</section>
+</body>
+</html>

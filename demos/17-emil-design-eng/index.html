@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emil Kowalski Design Engineering — Interactive Craft Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --ink: #171717;
+    --muted: #666666;
+    --hair: rgba(0, 0, 0, 0.09);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding: 40px 48px; min-height: 100vh;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+  header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  header span { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
+    padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;
+  }
+  .panel-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .panel-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 18px; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: #f2f2ef; padding: 2px 5px; border-radius: 4px; }
+
+  /* 1. Tactile Press + Check Morph */
+  .btn-row { display: flex; gap: 10px; align-items: center; }
+  .tactile-btn {
+    background: #171717; color: #fff; border: none; border-radius: 8px;
+    padding: 10px 16px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: transform 140ms var(--ease-out), background 150ms ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .tactile-btn:hover { background: #2c2c2c; }
+  .tactile-btn:active { transform: scale(0.97); }
+  .copy-btn {
+    background: #f4f4f2; color: var(--ink); border: 1px solid var(--hair);
+    border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: transform 140ms var(--ease-out), background 150ms ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .copy-btn:active { transform: scale(0.97); }
+
+  /* 2. Origin-Aware Popover (opens cleanly anchored at bottom-right above button with clear headroom) */
+  .panel.tall { min-height: 290px; }
+  .popover-wrap { position: relative; display: flex; justify-content: flex-end; margin-top: 108px; }
+  .popover-card {
+    position: absolute; bottom: calc(100% + 10px); right: 0; width: 224px;
+    background: #fff; border: 1px solid var(--hair); border-radius: 10px; padding: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    transform-origin: bottom right;
+    opacity: 1; transform: scale(1) translateY(0);
+    transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+    z-index: 5;
+  }
+  .popover-card[data-open="false"] {
+    opacity: 0; transform: scale(0.95) translateY(4px); pointer-events: none;
+  }
+  .pop-item { padding: 6px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+  .pop-item:hover { background: #f3f3f0; }
+
+  /* 3. Clip-path Segmented Control */
+  .tabs-shell {
+    position: relative; background: #f1f1ee; border-radius: 999px;
+    padding: 4px; display: inline-flex; gap: 2px;
+  }
+  .tab-btn {
+    border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; position: relative; z-index: 1;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: #171717; color: #fff;
+    transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+
+  /* Emil Review Table format directly from SKILL.md */
+  .review-card {
+    background: #fff; border: 1px solid var(--hair); border-radius: 14px; padding: 22px;
+  }
+  .review-card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--hair); }
+  th { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); border-top: none; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Component interaction details</h1>
+    <span>emil-design-eng · --ease-out: cubic-bezier(0.23, 1, 0.32, 1)</span>
+  </header>
+
+  <section class="grid">
+    <article class="panel">
+      <div>
+        <div class="panel-title">Press physics &amp; icon crossfade</div>
+        <p class="panel-note">Explicit properties only (<code>transform</code>, 140ms). Never animate <code>transition: all</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="tactile-btn" type="button">Commit build</button>
+        <button class="copy-btn" type="button" id="copyBtn" onclick="toggleCopy()">
+          <span id="copyIcon">Copy key</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="panel tall">
+      <div>
+        <div class="panel-title">Origin-anchored popover</div>
+        <p class="panel-note">Popovers originate at <code>bottom right</code> from their trigger (never <code>scale(0)</code> from center).</p>
+      </div>
+      <div class="popover-wrap">
+        <div class="popover-card" id="popCard" data-open="true">
+          <div class="pop-item">Scale 0.95 → 1.00 (180ms)</div>
+          <div class="pop-item">Transform-origin: trigger</div>
+          <div class="pop-item">Ease-out arrival curve</div>
+        </div>
+        <button class="tactile-btn" type="button" onclick="togglePop()">Toggle menu</button>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div>
+        <div class="panel-title">Clip-path segmented tabs</div>
+        <p class="panel-note">Sub-250ms interactive transitions; zero animation on keyboard shortcut palettes.</p>
+      </div>
+      <div>
+        <div class="tabs-shell" role="tablist">
+          <button class="tab-btn" aria-selected="true" onclick="pickTab(this)">Overview</button>
+          <button class="tab-btn" aria-selected="false" onclick="pickTab(this)">Metrics</button>
+          <button class="tab-btn" aria-selected="false" onclick="pickTab(this)">Tokens</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="review-card">
+    <h2>Design Engineering Review Diff</h2>
+    <table>
+      <thead><tr><th>Before</th><th>After</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>transition: all 300ms</code></td><td><code>transition: transform 140ms var(--ease-out)</code></td><td>Specify exact properties; avoids unwanted layout transition side effects</td></tr>
+        <tr><td><code>transform: scale(0)</code></td><td><code>transform: scale(0.95); opacity: 0</code></td><td>Real surfaces scale gently from near resting size, not from zero point</td></tr>
+        <tr><td><code>ease-in</code> on dropdown</td><td><code>cubic-bezier(0.23, 1, 0.32, 1)</code></td><td><code>ease-in</code> delays initial frame response; strong <code>ease-out</code> responds immediately</td></tr>
+        <tr><td>No <code>:active</code> feedback</td><td><code>transform: scale(0.97)</code> on <code>:active</code></td><td>Immediate press confirmation makes controls feel physical</td></tr>
+        <tr><td><code>transform-origin: center</code></td><td><code>transform-origin: bottom right</code></td><td>Popover motion stays anchored to the trigger button that opened it</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script>
+  function togglePop() {
+    const el = document.getElementById('popCard');
+    el.setAttribute('data-open', el.getAttribute('data-open') === 'true' ? 'false' : 'true');
+  }
+  function toggleCopy() {
+    const icon = document.getElementById('copyIcon');
+    icon.textContent = icon.textContent === 'Copy key' ? 'Copied' : 'Copy key';
+  }
+  function pickTab(btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+  }
+</script>
+</body>
+</html>

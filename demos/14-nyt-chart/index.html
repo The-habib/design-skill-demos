@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYT-Style Data Chart Frame — Curated AI Design Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f5ee;
+    --ink: #121212;
+    --ink-soft: #4e4d48;
+    --hair: rgba(18, 18, 18, 0.14);
+    --band: #e6e2d2;
+    --nyt-red: #a91d1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--paper); color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    overflow: hidden;
+  }
+  .frame {
+    width: 100vw; height: 100vh;
+    padding: 58px 92px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--nyt-red); font-weight: 600; margin-bottom: 14px;
+    opacity: 0; animation: fadeIn 0.4s ease forwards 0.15s;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(40px, 4.4vw, 68px);
+    font-weight: 700; line-height: 1.06; letter-spacing: -0.02em;
+    max-width: 1320px; margin-bottom: 12px;
+    opacity: 0; animation: fadeIn 0.45s ease forwards 0s;
+  }
+  .dek {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; font-size: 23px; color: var(--ink-soft);
+    opacity: 0; animation: fadeIn 0.45s ease forwards 0.25s;
+  }
+  .chart-area { flex: 1; display: flex; align-items: center; padding: 18px 0 8px; }
+  svg { width: 100%; height: 100%; max-height: 540px; }
+  .tick-label { font-family: 'IBM Plex Mono', monospace; font-size: 14px; fill: var(--ink-soft); }
+  .bar-name { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 20px; fill: var(--ink); }
+  .bar-sub { font-family: 'IBM Plex Mono', monospace; font-size: 12px; fill: var(--ink-soft); }
+  .annot { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; fill: var(--ink); }
+  .annot-red { fill: var(--nyt-red); }
+  .bar-rect { transform-box: fill-box; transform-origin: left center; }
+  footer {
+    border-top: 1px solid var(--hair); padding-top: 14px;
+    display: flex; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    color: var(--ink); opacity: 0.62;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, .kicker, h1, .dek { animation: none !important; opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header>
+    <div class="kicker">OPEN-SOURCE AGENT DESIGN ECOSYSTEM · VERIFIED REPOSITORIES · DEC 2026</div>
+    <h1>UI taste kits draw massive volume, while specialist poster skills carry deep craft.</h1>
+    <p class="dek">GitHub stars observed across audited design skills — comparing general frontend craft against specialized print, 3D paper, and pixel engines.</p>
+  </header>
+
+  <section class="chart-area">
+    <!-- Hand-authored concise inline SVG (< 80 lines per frame-data-chart-nyt rule) -->
+    <svg viewBox="0 0 1440 440" xmlns="http://www.w3.org/2000/svg">
+      <!-- Vertical reference band highlighting specialized studio craft cluster -->
+      <rect x="330" y="206" width="110" height="192" fill="#e6e2d2" opacity="0.72"/>
+      <text x="690" y="240" text-anchor="start" class="tick-label">← SPECIALIST STUDIO CRAFT CLUSTER (&lt;5K STARS)</text>
+
+      <!-- Sparse hairline X ticks at bottom axis (no full background grid) -->
+      <line x1="330" y1="398" x2="1320" y2="398" stroke="#121212" stroke-width="1"/>
+      <text x="330" y="424" text-anchor="middle" class="tick-label">0</text>
+      <text x="690" y="424" text-anchor="middle" class="tick-label">50k</text>
+      <text x="1050" y="424" text-anchor="middle" class="tick-label">100k</text>
+      <text x="1320" y="424" text-anchor="middle" class="tick-label">137k ★</text>
+
+      <!-- Row 1: Leonxlnx/taste-skill (130.1k) -->
+      <text x="312" y="54" text-anchor="end" class="bar-name">taste-skill (v2.5)</text>
+      <text x="312" y="72" text-anchor="end" class="bar-sub">ANTI-SLOP UI · CHROME GATE</text>
+      <rect x="330" y="34" width="937" height="38" fill="#121212" class="bar-rect"/>
+      <text x="1282" y="60" class="annot">130,146</text>
+
+      <!-- Row 2: pbakaus/impeccable (127.5k) -->
+      <text x="312" y="114" text-anchor="end" class="bar-name">impeccable</text>
+      <text x="312" y="132" text-anchor="end" class="bar-sub">40+ UI PLAYBOOKS · GEMINI NATIVE</text>
+      <rect x="330" y="94" width="918" height="38" fill="#121212" class="bar-rect"/>
+      <text x="1263" y="120" class="annot">127,513</text>
+
+      <!-- Row 3: emilkowalski/skills (65.2k) -->
+      <text x="312" y="174" text-anchor="end" class="bar-name">emil-design-eng</text>
+      <text x="312" y="192" text-anchor="end" class="bar-sub">MOTION · COMPONENT PHYSICS</text>
+      <rect x="330" y="154" width="469" height="38" fill="#4e4d48" class="bar-rect"/>
+      <text x="814" y="180" class="annot">65,200</text>
+
+      <!-- Row 4: xikhar/papercraft (4.8k) -->
+      <text x="312" y="234" text-anchor="end" class="bar-name">papercraft</text>
+      <text x="312" y="252" text-anchor="end" class="bar-sub">3D CARDSTOCK · TILT-SHIFT</text>
+      <rect x="330" y="214" width="35" height="38" fill="#4e4d48" class="bar-rect"/>
+      <text x="380" y="240" class="annot">4,793</text>
+
+      <!-- Row 5: yanliudesign/mono-color-skill (3.9k, highlighted NYT Red accent!) -->
+      <text x="312" y="294" text-anchor="end" class="bar-name">mono-color-skill</text>
+      <text x="312" y="312" text-anchor="end" class="bar-sub">RISOGRAPH · 2-INK PRINT SPEC</text>
+      <rect x="330" y="274" width="28" height="38" fill="#a91d1d" class="bar-rect"/>
+      <text x="373" y="300" class="annot annot-red">3,871 · HIGHEST POSTER DEPTH</text>
+
+      <!-- Row 6: xikhar/pixelcore (3.1k) -->
+      <text x="312" y="354" text-anchor="end" class="bar-name">pixelcore</text>
+      <text x="312" y="372" text-anchor="end" class="bar-sub">WEBGL2 DEFERRED 2D LIGHT</text>
+      <rect x="330" y="334" width="22" height="38" fill="#4e4d48" class="bar-rect"/>
+      <text x="367" y="360" class="annot">3,120</text>
+    </svg>
+  </section>
+
+  <footer>
+    <span>Source: Observed GitHub repository metadata · Audited SKILL.md collection (Dec 2026)</span>
+    <span>Chart by frame-data-chart-nyt · Paper #F7F5EE · Ink #121212 · NYT Red #A91D1D</span>
+  </footer>
+</main>
+</body>
+</html>
